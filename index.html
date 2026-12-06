@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#155eef">
+  <meta name="description" content="Fırsat Cepte - İş, görev ve fırsatları keşfet.">
+  <link rel="manifest" href="manifest.json">
+  <title>Fırsat Cepte</title>
+  <style>
+    :root{--blue:#155eef;--ink:#182230;--muted:#667085;--bg:#f5f7fb;--line:#e5eaf2}
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:linear-gradient(135deg,#155eef,#6938ef);color:#fff;padding:24px 18px 28px;border-radius:0 0 24px 24px}
+    .brand{font-size:23px;font-weight:800}.tag{opacity:.9;font-size:13px;margin-top:5px}
+    .search{margin-top:18px;width:100%;padding:14px 15px;border:0;border-radius:12px;font-size:15px}
+    main{padding:18px 15px 90px;max-width:700px;margin:auto}
+    .welcome{font-size:18px;font-weight:750;margin:2px 0 14px}
+    .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:23px}
+    .quick button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 5px;font-weight:700;color:var(--ink);font-size:12px}
+    .quick span{display:block;font-size:22px;margin-bottom:7px}
+    .section{display:flex;justify-content:space-between;align-items:center;margin:20px 0 11px}
+    h2{font-size:17px;margin:0}.hint{font-size:12px;color:var(--muted)}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px}
+    .pill{display:inline-block;background:#eef4ff;color:#1849a9;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
+    .card h3{font-size:16px;margin:10px 0 5px}.desc{font-size:13px;color:var(--muted);line-height:1.45}
+    .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));}
+    .bottom button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px}
+    .bottom button.active{color:var(--blue);font-weight:800}.bottom span{display:block;font-size:19px;margin-bottom:3px}
+    .primary{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;margin-top:10px}
+    .empty{display:none;background:white;padding:20px;border-radius:14px;color:var(--muted);text-align:center}
+    #notice{font-size:12px;color:var(--muted);text-align:center;margin:20px 4px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">💼 Fırsat Cepte</div>
+    <div class="tag">Fırsatları keşfet, yeni yolları dene.</div>
+    <input id="search" class="search" placeholder="Fırsat veya görev ara..." aria-label="Fırsat ara">
+  </header>
+  <main>
+    <div class="welcome">Merhaba! Bugün hangi fırsatı keşfedeceksin?</div>
+    <div class="quick">
+      <button data-filter="Tümü"><span>✨</span>Tüm Fırsatlar</button>
+      <button data-filter="Görev"><span>🧩</span>Görevler</button>
+      <button data-filter="İş"><span>🧰</span>İş İlanları</button>
+    </div>
+    <div class="section"><h2>Öne çıkan fırsatlar</h2><span class="hint">Örnek içerikler</span></div>
+    <div id="cards">
+      <article class="card" data-kind="Görev">
+        <span class="pill">Görev</span><h3>Ürün açıklaması yazma</h3>
+        <div class="desc">Kısa ürün açıklamaları hazırlamaya yönelik örnek görev. Başlamadan önce şartları kontrol et.</div>
+        <button class="primary" onclick="showInfo('Bu bir örnek görevdir. Gerçek iş veya ödeme sunmaz.')">Detayları gör</button>
+      </article>
+      <article class="card" data-kind="İş">
+        <span class="pill">İş ilanı</span><h3>Sosyal medya içerik desteği</h3>
+        <div class="desc">Gönderi metni ve içerik fikri hazırlama için örnek ilan.</div>
+        <button class="primary" onclick="showInfo('Bu bir örnek ilandır. Başvuru veya ödeme sistemi henüz bağlı değil.')">Detayları gör</button>
+      </article>
+      <article class="card" data-kind="Görev">
+        <span class="pill">Görev</span><h3>Anket ve araştırma görevi</h3>
+        <div class="desc">Kullanıcı araştırması ve anket çalışmalarına yönelik örnek fırsat.</div>
+        <button class="primary" onclick="showInfo('Bu bir örnek görevdir. Kişisel bilgi veya ödeme bilgisi paylaşma.')">Detayları gör</button>
+      </article>
+    </div>
+    <div id="empty" class="empty">Aramana uygun fırsat bulunamadı.</div>
+    <p id="notice">Bilgi: Şu anki içerikler tanıtım amaçlı örneklerdir. Gerçek iş, görev, kazanç veya ödeme garantisi değildir.</p>
+  </main>
+  <nav class="bottom">
+    <button class="active" onclick="tabInfo('Ana Sayfa')"><span>🏠</span>Ana Sayfa</button>
+    <button onclick="tabInfo('Görevler')"><span>🧩</span>Görevler</button>
+    <button onclick="tabInfo('İş İlanları')"><span>🧰</span>İş İlanları</button>
+    <button onclick="tabInfo('Profil')"><span>👤</span>Profil</button>
+  </nav>
+  <script>
+    const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], empty=document.getElementById('empty');
+    let filter='Tümü';
+    function update(){
+      const q=search.value.toLocaleLowerCase('tr');
+      let count=0;
+      cards.forEach(c=>{const ok=(filter==='Tümü'||c.dataset.kind===filter)&&c.innerText.toLocaleLowerCase('tr').includes(q);c.style.display=ok?'block':'none';if(ok)count++;});
+      empty.style.display=count?'none':'block';
+    }
+    search.addEventListener('input',update);
+    document.querySelectorAll('.quick button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;update();}));
+    function showInfo(msg){alert(msg)}
+    function tabInfo(name){alert(name+' bölümü sonraki geliştirme adımında eklenecek.')}
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+  </script>
+</body>
+</html>
