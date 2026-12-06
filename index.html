@@ -87,4 +87,16 @@
     if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
   </script>
 </body>
-</html>
+</html><script>
+document.addEventListener("DOMContentLoaded", function() {
+  const buttons = document.querySelectorAll("button");
+
+  buttons.forEach(function(button) {
+    if (button.textContent.toLowerCase().includes("profil")) {
+      button.addEventListener("click", function() {
+        alert("Profil sistemi hazırlanıyor.");
+      });
+    }
+  });
+});
+</script>
